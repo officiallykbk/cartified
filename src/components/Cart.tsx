@@ -36,8 +36,6 @@ const Cart: React.FC<CartProps> = ({ onClose }) => {
       // Handle wallet connection if not connected
       if (!isConnected) {
         await connect();
-        // Wait for connection to be established
-        await new Promise(resolve => setTimeout(resolve, 1000));
       }
 
       // Move to payment step if in cart
