@@ -1,24 +1,22 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Zap, Lock } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import ConnectWallet from './ConnectWallet';
 import Logo from './Logo';
 
-interface LandingPageProps {
-  setShowLanding: (show: boolean) => void;
-}
+const LandingPage: React.FC = () => {
+  const navigate = useNavigate();
 
-const LandingPage: React.FC<LandingPageProps> = ({ setShowLanding }) => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="p-4">
-      <Logo/>
+        <Logo />
       </div>
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center">
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-6"
@@ -27,7 +25,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ setShowLanding }) => {
               <br />
               Reimagined
             </motion.h1>
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
@@ -35,15 +33,15 @@ const LandingPage: React.FC<LandingPageProps> = ({ setShowLanding }) => {
             >
               Shop securely with blockchain verification, NFT receipts, and seamless crypto payments.
             </motion.p>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
               className="flex justify-center gap-4"
             >
               <ConnectWallet className="px-8 py-3" />
-              <button 
-                onClick={() => setShowLanding(false)}
+              <button
+                onClick={() => navigate('/products')}
                 className="px-8 py-3 bg-gray-800 dark:bg-gray-700 text-white rounded-full hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors"
               >
                 Explore Products
