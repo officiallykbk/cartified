@@ -5,10 +5,9 @@ import { truncateAddress } from '../utils/address';
 
 interface ConnectWalletProps {
   className?: string;
-  onConnect?: () => void;
 }
 
-const ConnectWallet: React.FC<ConnectWalletProps> = ({ className = '', onConnect }) => {
+const ConnectWallet: React.FC<ConnectWalletProps> = ({ className = '' }) => {
   const { isConnected, account, connect, disconnect } = useWallet();
 
   const handleClick = async () => {
@@ -16,7 +15,6 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ className = '', onConnect
       await disconnect();
     } else {
       await connect();
-      onConnect?.();
     }
   };
 

@@ -1,5 +1,6 @@
 import { LoyaltyProvider } from '../contexts/LoyaltyContext';
 import { CartProvider } from '../contexts/CartContext';
+import { UIProvider } from '../contexts/UIContext';
 import Web3Provider from './Web3Provider';
 
 interface AppProvidersProps {
@@ -10,7 +11,9 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <Web3Provider>
       <CartProvider>
-        <LoyaltyProvider>{children}</LoyaltyProvider>
+        <LoyaltyProvider>
+          <UIProvider>{children}</UIProvider>
+        </LoyaltyProvider>
       </CartProvider>
     </Web3Provider>
   );

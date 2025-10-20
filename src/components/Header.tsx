@@ -1,20 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { ShoppingCart, Search, Menu, X, Wallet } from 'lucide-react';
-import { useWallet } from '../hooks/useWallet';
-import { truncateAddress } from '../utils/address';
+import { useState, useEffect } from 'react';
+import { ShoppingCart, Search, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import ConnectWallet from './ConnectWallet';
-import LoyaltyProfile from './LoyaltyProfile'; // Import LoyaltyProfile
+import LoyaltyProfile from './LoyaltyProfile';
+import { useUI } from '../contexts/UIContext';
 
-interface HeaderProps {
-  onCartClick: () => void;
-  onWalletClick: () => void;
-}
-
-const Header: React.FC<HeaderProps> = ({ onCartClick, onWalletClick }) => {
+const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { account, isConnected } = useWallet();
+  const { openCart, openWalletModal } = useUI();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,9 +20,11 @@ const Header: React.FC<HeaderProps> = ({ onCartClick, onWalletClick }) => {
   }, []);
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md' : 'bg-transparent'
+        isScrolled
+          ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md'
+          : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8">
@@ -49,16 +45,16 @@ const Header: React.FC<HeaderProps> = ({ onCartClick, onWalletClick }) => {
           </div>
 
           <div className="flex items-center space-x-4">
-            <button 
-              onClick={onCartClick}
+            <button
+              onClick={openCart}
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               aria-label="Shopping cart"
             >
               <ShoppingCart className="h-6 w-6" />
             </button>
 
-            <ConnectWallet onConnect={onWalletClick} className="hidden md:flex" />
-            <div className="hidden md:flex ml-2"> {/* Added wrapper for styling if needed */}
+            <ConnectWallet className="hidden md:flex" />
+            <div className="hidden md:flex ml-2">
               <LoyaltyProfile />
             </div>
 
@@ -92,9 +88,9 @@ const Header: React.FC<HeaderProps> = ({ onCartClick, onWalletClick }) => {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-white dark:bg-gray-900 shadow-md border-t dark:border-gray-800">
-          <div className="px-4 py-3 flex flex-col items-center"> {/* Allow stacking in mobile */}
-            <ConnectWallet onConnect={onWalletClick} className="w-full justify-center mb-2" />
-            <LoyaltyProfile /> {/* Added LoyaltyProfile to mobile menu */}
+          <div className="px-4 py-3 flex flex-col items-center">
+            <ConnectWallet className="w-full justify-center mb-2" />
+            <LoyaltyProfile />
           </div>
         </div>
       )}

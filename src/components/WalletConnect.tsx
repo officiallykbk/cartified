@@ -41,11 +41,12 @@ const WalletConnect: React.FC<WalletConnectProps> = ({ onClose }) => {
         <div className="p-4 border-b dark:border-gray-800 flex items-center justify-between">
           <h2 className="font-semibold text-lg flex items-center">
             <Wallet className="mr-2 h-5 w-5" />
-            {isConnected ? 'Wallet Connected' : 'Connect Wallet'}
+            {isConnected ? 'Wallet Connected' : 'Connect a Wallet'}
           </h2>
           <button
             onClick={onClose}
             className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            data-testid="close-wallet-modal-button"
           >
             <X className="h-5 w-5" />
           </button>

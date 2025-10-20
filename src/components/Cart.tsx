@@ -113,6 +113,7 @@ const Cart: React.FC<CartProps> = ({ onClose }) => {
           <button
             onClick={onClose}
             className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            data-testid="close-cart-button"
           >
             <X className="h-5 w-5" />
           </button>
