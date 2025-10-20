@@ -8,7 +8,13 @@ const LandingPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen bg-gray-50 dark:bg-gray-900"
+    >
       <div className="p-4">
         <Logo />
       </div>
@@ -40,12 +46,14 @@ const LandingPage: React.FC = () => {
               className="flex justify-center gap-4"
             >
               <ConnectWallet className="px-8 py-3" />
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => navigate('/products')}
                 className="px-8 py-3 bg-gray-800 dark:bg-gray-700 text-white rounded-full hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors"
               >
                 Explore Products
-              </button>
+              </motion.button>
             </motion.div>
           </div>
         </div>

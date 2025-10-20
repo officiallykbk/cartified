@@ -16,9 +16,14 @@ function App() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
       {!isLandingPage && <Header />}
 
-      <main className={!isLandingPage ? 'pt-16 md:pt-20 px-4 md:px-8 max-w-7xl mx-auto' : ''}>
-        <Outlet />
-      </main>
+      <AnimatePresence mode="wait">
+        <main
+          key={location.pathname}
+          className={!isLandingPage ? 'pt-16 md:pt-20 px-4 md:px-8 max-w-7xl mx-auto' : ''}
+        >
+          <Outlet />
+        </main>
+      </AnimatePresence>
 
       {!isLandingPage && <FloatingActionButton />}
 

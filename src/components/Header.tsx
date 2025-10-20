@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { ShoppingCart, Search, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import ConnectWallet from './ConnectWallet';
@@ -45,13 +46,15 @@ const Header: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-4">
-            <button
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
               onClick={openCart}
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               aria-label="Shopping cart"
             >
               <ShoppingCart className="h-6 w-6" />
-            </button>
+            </motion.button>
 
             <ConnectWallet className="hidden md:flex" />
             <div className="hidden md:flex ml-2">
